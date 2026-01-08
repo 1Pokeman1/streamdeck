@@ -10,7 +10,7 @@ import serial_funcs
 
 mapping = [None] * 15
 
-# mapping[0] = serial_funcs.power
+mapping[0] = serial_funcs.power_toggle
 mapping[2] = serial_funcs.apple
 mapping[3] = serial_funcs.chrome
 mapping[4] = serial_funcs.vmix
@@ -22,7 +22,7 @@ def get_image(deck, filename, margins=[0, 0, 0, 0]):
 	return PILHelper.to_native_key_format(deck, image)
 
 def set_images(deck):
-	# deck.set_key_image(0, get_image(deck, "assets/power.png"))
+	deck.set_key_image(0, get_image(deck, "assets/power.png"))
 	deck.set_key_image(2, get_image(deck, "assets/apple.png"))
 	deck.set_key_image(3, get_image(deck, "assets/chrome.png"))
 	deck.set_key_image(4, get_image(deck, "assets/vmix.png", [5, 5, 5, 5]))

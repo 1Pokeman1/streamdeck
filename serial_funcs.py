@@ -4,19 +4,24 @@ def __run_serial(b):
     with serial.Serial(port="/dev/ttyUSB0", baudrate=115200) as matrix:
         matrix.write(b)
 
-def power():
+def power_toggle():
     with serial.Serial(port="/dev/ttyUSB0", baudrate=115200) as matrix:
         matrix.write(b"r power!")
         resp = matrix.read_until()
-        if resp[7] == b"n":
+        letter = str(resp)[9]
+        print(letter)
+        if letter == "n":
             matrix.write(b"s power 0!")
+            print("turning off")
         else:
             matrix.write(b"s power 1!")
-        resp = b""
-        while True:
-            resp += matrix.read()
-            if len(resp) >= 2 and resp[-2:] == b"FW":
-                resp += matrix.read_until()
+            print("turingng on")
+
+def power_on():
+    __run_serial(b"s power 1!")
+
+def power_off():
+    __run_serial(b"s power 0!")
 
 def vmix():
     __run_serial(b"s in 1 av out 1!")
